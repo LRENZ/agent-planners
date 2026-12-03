@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-planners",
+  "displayName": "Agent Planners",
+  "description": "Compare Google Ads and Meta spend with GA4 traffic and Shopify sales, and run marketing tasks within your workspace permissions and approval rules.",
+  "version": "1.2.1",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Which accounts can I read, and which changes need approval?",
+    "Show last week's Google Ads and Meta spend by channel and currency.",
+    "Compare Shopify sales and GA4 traffic for the last two full weeks."
+  ],
+  "author": {
+    "name": "Agent Planners",
+    "url": "https://www.agentplanners.com"
+  },
+  "homepage": "https://www.agentplanners.com/docs/mcp-setup",
+  "repository": "https://github.com/LRENZ/agent-planners",
+  "license": "MIT",
+  "keywords": ["marketing", "advertising", "analytics", "commerce", "mcp"]
+}

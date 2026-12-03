@@ -12,21 +12,27 @@ for (const f of files.filter((f) => f.endsWith(".json"))) {
 }
 const cc = json["plugins/claude-code/agent-planners/.claude-plugin/plugin.json"];
 const cx = json["plugins/codex/agent-planners/plugin.json"];
+const ag = json["plugins/antigravity/agent-planners/plugin.json"];
 const gem = json["gemini-extension.json"];
 const reg = json["server.json"];
 const urls = [
   json["plugins/claude-code/agent-planners/.mcp.json"]?.mcpServers?.["agent-planners"]?.url,
   json["plugins/codex/agent-planners/mcp.json"]?.mcpServers?.["agent-planners"]?.url,
+  json["plugins/antigravity/agent-planners/mcp_config.json"]?.mcpServers?.marketing?.serverUrl,
   gem?.mcpServers?.["agent-planners"]?.httpUrl,
   reg?.remotes?.[0]?.url,
 ];
 if (!urls.every((u) => u === MCP_URL)) problems.push(`every server must point at ${MCP_URL}: ${JSON.stringify(urls)}`);
-const versions = [cc?.version, cx?.version, gem?.version, reg?.version];
+const versions = [cc?.version, cx?.version, ag?.version, gem?.version, reg?.version];
 if (new Set(versions).size !== 1) problems.push(`versions disagree: ${JSON.stringify(versions)}`);
 const skill = (p) => readFileSync(`plugins/${p}/agent-planners/skills/using-agent-planners/SKILL.md`, "utf8");
-if (skill("claude-code") !== skill("codex")) problems.push("the two SKILL.md copies differ");
+for (const host of ["codex", "antigravity"]) {
+  if (skill(host) !== skill("claude-code")) problems.push(`using-agent-planners skill differs in ${host}`);
+}
 const videoSkill = (p) => readFileSync(`plugins/${p}/agent-planners/skills/make-video-ads/SKILL.md`, "utf8");
-if (videoSkill("claude-code") !== videoSkill("codex")) problems.push("the two make-video-ads copies differ");
+for (const host of ["codex", "antigravity"]) {
+  if (videoSkill(host) !== videoSkill("claude-code")) problems.push(`make-video-ads skill differs in ${host}`);
+}
 if (!readFileSync("GEMINI.md", "utf8").includes(videoSkill("claude-code").replace(/^---\n[\s\S]*?\n---\n/, "").trim())) problems.push("GEMINI.md does not hold the make-video-ads skill");
 const body = skill("claude-code").replace(/^---\n[\s\S]*?\n---\n/, "");
 if (!readFileSync("GEMINI.md", "utf8").endsWith(body)) problems.push("GEMINI.md is not the skill's body");

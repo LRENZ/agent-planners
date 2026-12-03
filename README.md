@@ -1,4 +1,4 @@
-# Agent Planners for Claude, Codex and Gemini
+# Agent Planners for Claude, Codex, Google Antigravity and Gemini CLI
 
 [Agent Planners](https://www.agentplanners.com) is an AI marketing agent for the ad, analytics, commerce and
 CRM accounts a workspace connects — Google Ads, Meta, Google Analytics, Search Console, Microsoft Advertising,
@@ -7,8 +7,9 @@ packages its remote MCP server for AI agents:
 
 | Host | What you get | Manifest |
 | :- | :- | :- |
-| Claude Code (and the Claude directory) | MCP server + the `using-agent-planners` skill | `.claude-plugin/marketplace.json` → `plugins/claude-code/agent-planners` |
-| Codex (and the ChatGPT / Codex plugin directory) | MCP server + the same skill | `.agents/plugins/marketplace.json` → `plugins/codex/agent-planners` |
+| Claude Code | MCP server + the two marketing skills | `.claude-plugin/marketplace.json` → `plugins/claude-code/agent-planners` |
+| Codex | MCP server + the same two skills | `.agents/plugins/marketplace.json` → `plugins/codex/agent-planners` |
+| Google Antigravity | MCP server + the same two skills | [Antigravity plugin](plugins/antigravity/agent-planners) |
 | Gemini CLI | MCP server + `GEMINI.md` context | `gemini-extension.json` |
 | Any MCP client / the MCP Registry | The server by URL | `server.json` |
 
@@ -41,6 +42,16 @@ codex plugin marketplace add LRENZ/agent-planners
 
 Then run `/plugins` in Codex, open the Agent Planners tab and install the plugin. Codex asks you to sign in when
 you install it.
+
+### Google Antigravity
+
+```sh
+agy plugin install https://github.com/LRENZ/agent-planners/tree/main/plugins/antigravity/agent-planners
+```
+
+Open `/mcp` in the CLI, choose the marketing server and sign in with OAuth. Use
+`/using-agent-planners` to inspect the workspace permissions and find tools.
+See the [plugin guide](plugins/antigravity/agent-planners/README.md) for app setup and examples.
 
 ### Gemini CLI
 
@@ -86,10 +97,10 @@ To disconnect, remove the connection on the Agent Planners API & MCP page, or re
 Before tagging a release:
 
 1. Validate: `claude plugin validate .`, `claude plugin validate ./plugins/claude-code/agent-planners` and
-   `gemini extensions validate .` must pass. The `validate` workflow also checks that every JSON file parses,
+   `gemini extensions validate .` must pass. Run `agy plugin validate --strict ./plugins/antigravity/agent-planners` for Antigravity. The `validate` workflow also checks that every JSON file parses,
    every server points at the same URL, the skill copies and `GEMINI.md` match, and the versions agree.
 2. Bump `version` in `plugins/claude-code/agent-planners/.claude-plugin/plugin.json`,
-   `plugins/codex/agent-planners/plugin.json`, `gemini-extension.json` and `server.json` together.
+   `plugins/codex/agent-planners/plugin.json`, `plugins/antigravity/agent-planners/plugin.json`, `gemini-extension.json` and `server.json` together.
 3. Push a tag `vX.Y.Z`. The `publish-mcp-registry` workflow publishes `server.json` to the
    [MCP Registry](https://registry.modelcontextprotocol.io).
 

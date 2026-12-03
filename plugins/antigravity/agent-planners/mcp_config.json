@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "marketing": {
+      "serverUrl": "https://www.agentplanners.com/api/mcp"
+    }
+  }
+}
