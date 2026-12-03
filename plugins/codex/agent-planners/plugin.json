@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-planners",
-  "version": "1.2.0",
-  "description": "Agent Planners' MCP server for the ad, analytics, commerce and CRM accounts your workspace connected (Google Ads, Meta, Google Analytics, Shopify, HubSpot and more), signed in with OAuth, plus a skill on using it well.",
+  "version": "1.2.1",
+  "description": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules.",
   "author": {
     "name": "Agent Planners",
     "email": "hi@agentplanners.com",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "Agent Planners",
         "shortDescription": "Ads, analytics and store data",
-        "longDescription": "Connects Codex to Agent Planners' MCP server. Codex can hand Agent Planners a goal to plan and run, or call the ad, analytics, commerce and CRM tools of the accounts your workspace connected (Google Ads, Meta, Google Analytics, Shopify, HubSpot and more). You sign in once with OAuth and approve what Codex may do; by default every change it proposes waits for a person in your workspace to approve it.",
+        "longDescription": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules. Ask for a cross-channel report or start a task in Agent Planners and retrieve the result. Available platforms and actions depend on the accounts connected to your workspace.",
         "developerName": "Agent Planners",
         "category": "Productivity",
         "websiteURL": "https://www.agentplanners.com",

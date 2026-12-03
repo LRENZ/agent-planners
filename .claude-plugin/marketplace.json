@@ -1,6 +1,6 @@
 {
   "name": "agent-planners",
-  "description": "Agent Planners for Claude Code: the MCP server for your connected ad, analytics, commerce and CRM accounts, signed in with OAuth.",
+  "description": "Agent Planners for Claude Code connects to the advertising, analytics, commerce and CRM accounts in your workspace.",
   "owner": {
     "name": "Agent Planners",
     "email": "hi@agentplanners.com",
@@ -10,7 +10,7 @@
     {
       "name": "agent-planners",
       "source": "./plugins/claude-code/agent-planners",
-      "description": "Run tasks and call ad, analytics, commerce and CRM tools across the accounts your Agent Planners workspace connected. Sign in once with OAuth; changes wait for approval by default.",
+      "description": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules.",
       "category": "productivity"
     }
   ]

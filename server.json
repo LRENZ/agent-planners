@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LRENZ/agent-planners",
   "title": "Agent Planners",
-  "description": "Ads, analytics, store and CRM accounts (Google Ads, Meta, GA4, Shopify, HubSpot…) over OAuth.",
-  "version": "1.2.0",
+  "description": "Compare Google Ads and Meta spend with GA4 and Shopify sales, then run approved campaign changes.",
+  "version": "1.2.1",
   "websiteUrl": "https://www.agentplanners.com/docs/mcp-setup",
   "repository": {
     "url": "https://github.com/LRENZ/agent-planners",

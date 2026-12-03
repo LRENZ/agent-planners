@@ -1,7 +1,7 @@
 {
   "name": "agent-planners",
-  "version": "1.2.0",
-  "description": "Agent Planners' MCP server for the ad, analytics, commerce and CRM accounts your workspace connected (Google Ads, Meta, Google Analytics, Shopify, HubSpot and more), signed in with OAuth.",
+  "version": "1.2.1",
+  "description": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules.",
   "mcpServers": {
     "agent-planners": {
       "httpUrl": "https://www.agentplanners.com/api/mcp"
