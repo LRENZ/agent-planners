@@ -22,6 +22,14 @@ Agent Planners (https://www.agentplanners.com) is an MCP server that reaches the
   3. `call_tool` with that `name` and its `arguments`.
   A tool you already know can also be called directly by its name (`family__tool`).
 
+## Skills and memory are shared in the workspace
+
+- `internal__list_skills` and `internal__get_skill` read every playbook the workspace has; each row carries a `contentHash`. Check them before writing your own method for a job.
+- `internal__sync_skills` sends the person's own skills to the workspace so everyone's agent can read them. Pass `{ markdown }` with a whole SKILL.md, or `{ name, content, description, category, platform }`. Use `dryRun: true` first and show the person what would change.
+- A result of `conflict` means someone else changed that skill. Read it, merge, and send it again with its `contentHash` as `baseHash`. Use `overwrite: true` only if the person says to replace their teammate's version.
+- Hosts that support MCP prompts also list the workspace's own skills as prompts.
+- `internal__search_memory`, `internal__save_memory`, `internal__update_memory` and `internal__delete_memory` manage what the workspace remembers. Correct a fact with update rather than saving a second copy.
+
 ## Changes to accounts
 
 - When the person who connected you kept the default (Wait for approval), a write does not apply at once: it is queued for a person in the workspace to approve, and the result says so with a request id. Tell the user it is waiting for approval. Do not retry it or look for another way to make the same change.

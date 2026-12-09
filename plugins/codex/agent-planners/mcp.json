@@ -3,15 +3,17 @@
   "mcpServers": {
     "agent-planners": {
       "type": "streamable-http",
-      "url": "https://www.agentplanners.com/api/mcp"
-    }
-  },
-  "extensions": {
-    "com.openai": {
-      "auth": {
-        "type": "oauth",
-        "client": {
-          "mode": "cimd"
+      "url": "https://www.agentplanners.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://www.agentplanners.com/oauth/authorize",
+            "tokenUrl": "https://www.agentplanners.com/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
         }
       }
     }

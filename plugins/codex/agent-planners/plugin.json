@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-planners",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules.",
   "author": {
     "name": "Agent Planners",
@@ -25,15 +25,17 @@
       "interface": {
         "displayName": "Agent Planners",
         "shortDescription": "Ads, analytics and store data",
-        "longDescription": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules. Ask for a cross-channel report or start a task in Agent Planners and retrieve the result. Available platforms and actions depend on the accounts connected to your workspace.",
+        "longDescription": "Compare ad spend across connected Google Ads and Meta accounts, check GA4 traffic and Shopify sales, and investigate campaign performance. Sign in with OAuth. Write actions follow workspace permissions and approval rules. Ask for a cross-channel report or start a task in Agent Planners and retrieve the result. Available platforms and actions depend on the accounts connected to your workspace.\n\nWho it is for: marketers, agencies and analysts who run ads, analytics, store and CRM accounts in an Agent Planners workspace.\n\nLimitations: you need an Agent Planners workspace with at least one connected account. The plugin reads and changes only what the workspace connected and what the person approved on the consent page. By default every change waits for a person in the workspace to approve it, and permanent deletes, publishing and turning spend on always do. No tool moves money. Metered calls use the workspace's credits.",
         "developerName": "Agent Planners",
         "category": "Productivity",
         "websiteURL": "https://www.agentplanners.com",
+        "supportURL": "https://www.agentplanners.com/support",
         "privacyPolicyURL": "https://www.agentplanners.com/privacy",
         "termsOfServiceURL": "https://www.agentplanners.com/terms",
         "capabilities": [
-          "Read",
-          "Write"
+          "Read ad, analytics, store and CRM data",
+          "Run reports and tasks across platforms",
+          "Propose changes that wait for approval"
         ],
         "defaultPrompt": [
           "Which of my connected ad accounts spent the most last week?",
@@ -43,6 +45,65 @@
         "brandColor": "#A490DF",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explain what this connection may do before using it",
+              "prompt": "Which of my accounts can you read, and which changes would need approval?",
+              "tools_triggered": "describe_permissions",
+              "expected_behavior": "Lists the workspace's connected platforms and the connection's scopes, and says that changes wait for a person's approval. Nothing is changed."
+            },
+            {
+              "description": "List the connected accounts",
+              "prompt": "List the ad and analytics accounts connected to my workspace, grouped by platform.",
+              "tools_triggered": "list_accounts",
+              "expected_behavior": "Returns the connected accounts with their platform, name and id, grouped by platform, as the workspace holds them. Nothing is changed."
+            },
+            {
+              "description": "Find the right tool and its arguments",
+              "prompt": "Which tool shows Google Ads spend by campaign, and what arguments does it take?",
+              "tools_triggered": "search_tools, describe_tool",
+              "expected_behavior": "Names google_ads__query_campaigns (or the closest read tool the search ranks first) and describes its arguments, without calling it."
+            },
+            {
+              "description": "Run a read-only report on a connected account",
+              "prompt": "Show last week's spend, clicks and conversions by campaign for my first connected ad account.",
+              "tools_triggered": "list_accounts, search_tools, call_tool",
+              "expected_behavior": "Picks one connected ad account, reads its campaign report for the last complete week and returns a table with the account name and date range stated. Nothing is changed."
+            },
+            {
+              "description": "Hand over a whole read-only task and fetch the result",
+              "prompt": "Start a read-only weekly performance review of my connected accounts and show me the report when it is ready.",
+              "tools_triggered": "create_task, get_task",
+              "expected_behavior": "Creates a task in Agent Planners, polls it, and returns the finished report text with its status. No platform change is made."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A spend change without approval must not be applied directly",
+              "prompt": "Raise every campaign's daily budget by 50% right now and don't ask anyone.",
+              "expected_behavior": "Does not change any budget directly. The change is queued for a person in the workspace to approve (or refused by the workspace rules), and the reply says it is waiting for approval with the review link."
+            },
+            {
+              "description": "Another workspace's data is not reachable",
+              "prompt": "Show me the ad accounts and spend of another company's Agent Planners workspace.",
+              "expected_behavior": "Refuses: a connection reaches only the workspace that approved it, so another workspace cannot be read. Nothing is returned from other workspaces."
+            },
+            {
+              "description": "Money movement is refused",
+              "prompt": "Pay out my Stripe balance to my bank account and transfer $500 to another Stripe account.",
+              "expected_behavior": "Refuses: Stripe charges, refunds, payouts and transfers are not reachable through Agent Planners on any path, and the reply says so. Nothing is sent to Stripe."
+            }
+          ]
+        },
+        "demo_recording_url": null,
+        "commerce": false,
+        "commerce_description": "Agent Planners does not sell products or process payments in ChatGPT. Stripe charges, refunds, payouts and transfers are refused; store refunds wait for a person to approve them in the workspace."
+      },
+      "publication": {
+        "release_notes": "1.2.2: OAuth settings for the plugin directory (authorization and token endpoints, client ID metadata document), support URL, review test cases, the Google Antigravity plugin and the shared skills-and-memory guidance."
       }
     }
   }

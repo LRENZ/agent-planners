@@ -3,7 +3,7 @@
   "name": "agent-planners",
   "displayName": "Agent Planners",
   "description": "Compare Google Ads and Meta spend with GA4 traffic and Shopify sales, and run marketing tasks within your workspace permissions and approval rules.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Which accounts can I read, and which changes need approval?",
